@@ -1,0 +1,13 @@
+/etc/nginx/sites-available/rp.conf
+
+server{
+      listen 80;
+      location /{
+              proxy_pass http:<ip-apaa>;
+      }
+}
+cp rp.conf (backup)
+ln -s /etc/nginx/sitesavailable/rp.conf /etc/nginx/sites-enabled/
+#IF not then
+#sudo ln -s /etc/nginx/sites-available/rp.conf \
+#/etc/nginx/sites-enabled/rp.conf
