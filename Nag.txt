@@ -44,6 +44,9 @@ define command{
 
 nano nagios.cfg
 Uncomment----> # cfg_dir = /usr/local/nagios/etc/servers (and create directory servers)
+
+
+
 #########_#_#__#########___________##########____#___#__#_#_#__#_#_#_#__########
 #REMOTE MACHINE(debian)
 #sudo ap-get install libsqlite3-O
@@ -81,4 +84,28 @@ define service{
       host_name            deb_12-1
       service_description  Virtual Memory
       check_command        check_ncpa!-t 'Password123' -p -P 5693 -M memory/virtal -w 50 -c 80 -uG
+}
+
+
+
+######WINDOWS SERVER ####################
+./check_ncpa.py -t <DEb/Win-Password> -H <IP-Address> -M memory/virtual
+#nano /usr/local/nagios/etc/servers/win_10_1.cfg
+define host{
+      use        windows-server
+      host_name  win_10_1
+      alias      Debian 12 sys
+      address    192.168.56.107
+}
+define service{
+      use                  generic-service
+      host_name            win_10_1
+      service_description  NCPA Agent Version
+      check_command        check_ncpa!-t Password123 -p -P 5693 -M system/agent_version
+}
+define service{
+      use                  generic-service
+      host_name            win_10_1
+      service_description  CPU Average
+      check_command        check_ncpa!-t Password123 -p -P 5693 -M cpu/percent -w 20 -c 40 -q 'aggregate=avg'
 }
