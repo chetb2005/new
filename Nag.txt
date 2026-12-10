@@ -35,11 +35,11 @@ sudo cp check_ncpa.tar.gz /usr/local/nagios/libexec
 ./check_ncpa.py -V
 ./check_ncpa.py -t <DEb/Win-Password> -H <IP-Address> -M memory/virtual
 cd /usr/local/nagios/etc/objects
-nano command.cfg
+nano commands.cfg
 
 define command{
       command_name      check_ncpa
-      command_line      $USER!$/check_ncpa.py -H $HOSTADDRESS$ $ARG!$
+      command_line      $USER1$/check_ncpa.py -H $HOSTADDRESS$ $ARG!$
 }
 
 nano nagios.cfg
