@@ -26,3 +26,41 @@ sudo apt-get install -y automake autotools-dev bc build-essential dc gawk gettex
 #sudo ./configure
 #sudo make
 #sudo make install
+
+#########_#_#__#########___________##########____#___#__#_#_#__#_#_#_#__########
+#REMOTE MACHINE(debian)
+#sudo ap-get install libsqlite3-O
+#sudo dpkg -i <file-name>
+#nano /usr/local/ncpa/etc/ncpa.cfg
+
+[api]
+community_string = Password123
+
+#restart ncpa
+
+######
+#Server---------------------
+#sudo ./check_ncpa.py -t Password123 -H 192.168.56.107 -M system/agent_version
+#mkdir -p /usr/local/nagios/etc/servers
+#nano /usr/local/nagios/etc/servers/deb_12-1.cfg
+
+define host{
+      use        linux-server
+      host_name  deb_12-1
+      alias      Debian 12 sys
+      address    192.168.56.107
+      max_check_attempts   5;
+}
+
+define service{
+      use                  generic-service
+      host_name            deb_12-1
+      service_description  Agent Version
+      check_command        check_ncpa!-t 'Password123' -p -P 5693 -M system/agent_version
+}
+
+define service{
+      use                  generic-service
+      host_name            deb_12-1
+      service_description  Virtual Memory
+      check_command        check_ncpa!-t 'Password123' -p -P 5693 -M memory/ virtal -w 50 -c 80 -uG
