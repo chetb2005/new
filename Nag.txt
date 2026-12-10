@@ -80,4 +80,5 @@ define service{
       use                  generic-service
       host_name            deb_12-1
       service_description  Virtual Memory
-      check_command        check_ncpa!-t 'Password123' -p -P 5693 -M memory/ virtal -w 50 -c 80 -uG
+      check_command        check_ncpa!-t 'Password123' -p -P 5693 -M memory/virtal -w 50 -c 80 -uG
+}
