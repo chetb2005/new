@@ -21,15 +21,16 @@ sudo a2enmod cgi
 sudo htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin
 sudo /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
 #restart apache restart nagios
+
 #---------Download-Plugin--Extarct--Plugin-------
 sudo apt-get install -y automake autotools-dev bc build-essential dc gawk gettext libmcrypt-dev libnet-snmp-perl libssl-dev snmp
 #sudo ./configure
 #sudo make
 #sudo make install
 
-#Download check_ncpa Plugin
-sudo cp check_ncpa.tar.gz /usr/local/nagios/libexe
-#extract file here /usr/local/nagios/libexe
+#-----------Download check_ncpa Plugin
+sudo cp check_ncpa.tar.gz /usr/local/nagios/libexec
+#extract file here /usr/local/nagios/libexec
 #nano check_ncpa.py (change #!/usr/bin/enu python3
 ./check_ncpa.py -V
 ./check_ncpa.py -t <DEb/Win-Password> -H <IP-Address> -M memory/virtual
