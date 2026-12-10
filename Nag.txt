@@ -27,6 +27,22 @@ sudo apt-get install -y automake autotools-dev bc build-essential dc gawk gettex
 #sudo make
 #sudo make install
 
+#Download check_ncpa Plugin
+sudo cp check_ncpa.tar.gz /usr/local/nagios/libexe
+#extract file here /usr/local/nagios/libexe
+#nano check_ncpa.py (change #!/usr/bin/enu python3
+./check_ncpa.py -V
+./check_ncpa.py -t <DEb/Win-Password> -H <IP-Address> -M memory/virtual
+cd /usr/local/nagios/etc/objects
+nano command.cfg
+
+define command{
+      command_name      check_ncpa
+      command_line      $USER!$/check_ncpa.py -H $HOSTADDRESS$ $ARG!$
+}
+
+nano nagios.cfg
+Uncomment----> # cfg_dir = /usr/local/nagios/etc/servers (and create directory servers)
 #########_#_#__#########___________##########____#___#__#_#_#__#_#_#_#__########
 #REMOTE MACHINE(debian)
 #sudo ap-get install libsqlite3-O
