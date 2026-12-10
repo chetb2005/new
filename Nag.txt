@@ -1,0 +1,14 @@
+#!/bin/bash
+#set hostname
+#set Static Ip (Internet is working)
+#sudo dpkg-reconfigure tzdata
+sudo apt-get install apache2 apache2-utils gcc libc6 libgd-dev make php python3 tree unzip wget libkrb5-dev openssl libssl-dev
+#get and extract file
+#wget http://192.168.1.251/sw/
+#tar xzf nagios-4.5.0.tar.gz
+#sudo ./configure --with-httpd-conf=/etc/apache2/sites-enabled
+#sudo make all
+#cd nagios-4.5.0
+#sudo make install-groups-users
+#sudo usermod -a -G nagios www-data
+#sudo make install
