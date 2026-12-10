@@ -18,4 +18,5 @@ sudo fail2ban-client status
 sudo fail2ban-client status sshd
 
 watch ls
-watch sudo fail2ban-client stauts sshd sudo iptables -L
+watch sudo fail2ban-client stauts sshd 
+sudo iptables -L
