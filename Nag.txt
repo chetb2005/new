@@ -39,7 +39,7 @@ nano commands.cfg
 
 define command{
       command_name      check_ncpa
-      command_line      $USER1$/check_ncpa.py -H $HOSTADDRESS$ $ARG!$
+      command_line      $USER1$/check_ncpa.py -H $HOSTADDRESS$ $ARG1$
 }
 
 nano nagios.cfg
