@@ -6,7 +6,7 @@ backend = systemd
 enabled = true
 port = 22
 filter = sshd
-maxentry = 3
+maxretry = 3
 bantime = 3600
 #windows during which retries are counted
 findtime=600 " > /etc/fail2ban/jail.local
