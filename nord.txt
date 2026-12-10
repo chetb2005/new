@@ -12,7 +12,7 @@ cd /usr/src/snort_src/
 cd snort-2.9.20
 sudo ./configure
 sudo make && sudo make install
-sudo snort install 
+check snort install 
 sudo snort -V
 sudo snort -i ens33
 sudo groupadd snort
@@ -54,6 +54,6 @@ include $RULE_PATH/white_list.rules
 include $RULE_PATH/black_list.rules
 
 sudo nano /etc/snort/rules/local.rules
-alert ip any any -> any any (msg:"Tere mei ki!!"; sid: 1000001;)
+alert ip any any -> any any (msg:"message!"; sid: 1000001;)
 
 sudo snort -i ens33 -u snort -g snort -c /etc/snort/snort.conf -A console
