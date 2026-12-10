@@ -20,3 +20,6 @@ sudo fail2ban-client status sshd
 watch ls
 watch sudo fail2ban-client status sshd 
 sudo iptables -L
+#To UNban sudo fail2ban-client set sshd unbanip 192.168.1.100
+#OR sudo iptables -L --list-number
+#sudo iptables -D f2b-sshd 1(line-number 1 so one)
