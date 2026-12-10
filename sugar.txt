@@ -1,0 +1,21 @@
+sudo apt-get install -y automake ca-certificates gcc libc6-dev libnet-cidr-lite-perl libtext-csv-xs-perl libxtables-dev linux-headers-$(uname -r) make pkg-config unzip wget xz-utils
+#Install the xtable here and extract
+cd /tmp
+tar xf xtables-addons-3.26.tar.xz
+cd xtables
+./config
+sudo make && sudo make install
+ls -l /usr/local/libexec/xtables
+cd
+mkdir xtables && cd xtables
+/usr/local/libexec/xtables-addons/xt_geoip_dl
+ls -l
+sudo mkdir /usr/share/xt_geoip
+cd && cd xtables
+sudo /usr/local/libexec/xtables-addons/xt_geoip_build -D /usr/share/xt_geoip/ /home/iacsd/xtables/*.csv
+sudo iptables -m geoip -h   (Throws error)
+sudo depmod -a
+
+sudo iptables -A INPUT -m geoip --src-cc CN -j LOG --log-level debug --log-prefix "<<<| TRAFFIC FROM CHINA|>>>"
+sudo iptables -L -v
+sudo journalctl -f
