@@ -1,0 +1,11 @@
+nano /etc/squid/squid.conf
+
+acl my_site_acl dst 192.168.56.104
+http_access allow my_site_acl
+#http_port 3128 accel vhost defaultsite=192.168.56.108
+#cache_peer 192.168.56.108 parent 80 0 no-query originserver name=myserver
+#cache_peer_access myserver allow my_site_acl
+#cache_peer_access myserver deny all
+##cache_peer 192.168.56.108 parent 80 0 no-query originserver round-robin weight=1 name=myserver
+##cache_peer 192.168.56.108 parent 80 0 no-query originserver round-robin weight=1 name=myserver1
+##http_port 80 vhost
