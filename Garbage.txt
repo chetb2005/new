@@ -1,0 +1,13 @@
+#sudo tcpdump -D
+#sudo tcpdump -i <nameofinterface>
+#sudo tcpdump tcp/udp/icmp
+#sudo tcpdump -c 2
+#sudo tcpdump -c 3 -w nw.txt
+#sudo tcpdump -r nw.txt
+#sudo tcpdump host 192.168.1.1
+#sudo tcpdump dst host 192.168.1.1
+#sudo tcpdump net 192.168.1.0
+#sudo tcpdump port 22
+#sudo tcpdump portrange 20-23
+#sudo tcpdump -c 1 -xxe
+#sudo tcpdump -c 1 -xxe -s 2
