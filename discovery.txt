@@ -1,0 +1,30 @@
+mkdir new
+sudo fdisk -l
+sudo mkfs /dev/sdb
+sudo mount /dev/sdb ./new
+#add pic and delete
+
+sudo sha256sum /dev/sdb
+sudo dd if=/dev/sdb | pv | sudo dd of=pendrive.img
+#check img hash value and take backup of img 
+sudo xxd -a pendrive.img
+mkdir forensics
+bulk_extractor pendrive.img -o forensics/
+
+photorec pendrive.img
+
+#SANITIZE
+sudo dd if=/dev/zero | pv | sudo dd of=/dev/sdb
+sudo xxd -a /dev/sdb
+
+#HEXDUMP
+hexdump <image/filename>
+
+#################
+xxd pendrive.img | grep'ffd8'
+ssd pendrive.img | grep'ffd9'
+
+CONVERT THE HEXADECIMAL TO DEC AND CALCULATE THE DIFF START AND END
+SIZE=ENDING ADD(0123456789ABCDEF) - START ADD
+
+dd if=pendrive.img of=recover.jpg skip=<start(dec)address> bs=1 count=<SIZE+1>
