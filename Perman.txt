@@ -27,7 +27,7 @@ touch index.txt && touch index.txt.attr
 echo 1000 > serial
 echo 1000 > crlnumber
 DOWNLOAD SUBCA CONFIG FILE & EDIT CORRECT PATH
-openssl genrsa -aes256 -out private/subca.key.pen 4096
+openssl genrsa -aes256 -out private/subca.key.pem 4096
 chmod 400 private/subca.key.pem
 
 openssl req -config subca.cnf -new -sha256 -key private/subca.key.pem -out csr/subca.csr.pem
