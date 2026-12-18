@@ -1,0 +1,21 @@
+#common name : www.shuharilabs.local (samenameshouldbethree)
+#Export PEM chain
+#PEM private
+install apache2
+sudo mkdir /etc/apache2/ssl
+#Add here certificates & chain privatekey(
+sudo apache2ctl -M | grep ssl
+sudo a2enmod ssl
+sudo a2ensite default-ssl
+sudo nano /etc/apache2/sites-available/default-ssl.conf
+ add line 3 :
+  ServerName www.shuharilabs.local:443
+ also edit path
+  SSLCertificatefile /etc/apache2/ssl/<certificatename>
+  SSLCertificateKeyfile /etc/apache2/ssl/<pkivatekeyename>
+sudo apache2ctl configtest
+sudo apache2ctl -S 
+Reload Apache & check status
+cmd ping www.shuharilabs.local
+browser https://www.shuharilabs.local
+deb [trusted=1] http://192.168.1.251/sw/repo/deb12 bookworm main
