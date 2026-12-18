@@ -1,0 +1,51 @@
+nano /etc/hosts --> ns1.iacsd.local
+install bind9 bind9-dnsutils bind9-doc
+cd /etc/bind/
+touch db.forward && touch db.backward
+sudo nano db.forward
+$TTL 86400
+
+;SOA
+@  IN  SOA  iacsd.local.  root.iacsd.local.(
+  2026092301  ; Serial
+  3600  ; Refresh 
+  1800  ; Retry
+  604800  ; Expiry
+  86400  ;  Minimum(NTTL)
+)
+
+;NS Record
+@  IN  NS  ns1.iacsd.local.
+
+;Host Record
+ns1  IN  A 192.168.80.1
+@    IN  A 192.168.80.1
+
+sudo nano named.conf.local
+
+zone "iacsd.local"{
+      type master;
+      file "/etc/bind/db.forward";
+};
+
+sudo named-checkconf
+sudo named-checkconf
+
+sudo nano /etc/resolv.conf
+  search iacsd.local
+sudo systemctl restart named
+sudo systemctl restart bind9
+nslookup
+
+zone "80.168.192.in-addr.arpa"{
+      type master;
+      file "/etc/bind/db.backward";
+};
+sudo named-checkconf
+sudo named-checkzone 80.168.192.in-addr.arpa /etc/bind9/db.reverse
+
+sudo chattr +i /etc/resolve.conf
+
+
+28  IN PTR iacsd.local.
+28  IN PTR tinku.iacsd.local.
