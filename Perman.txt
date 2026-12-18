@@ -1,0 +1,53 @@
+dns working
+deb1,2,3-> Hstname-> rootca/subca/www.iacsd.local
+deb1,2-->static ip
+Install openssl
+hostname <-f/-s/-d>
+#########################################
+##deb1:
+mkdir ca && cd ca
+mkdir -p certs crl newcerts private subca/csr subca/certs
+touch index.txt
+touch index.txt.attr
+echo 1000 > serial
+echo 1000 > crlnumber
+---DOWNLOAD CONFIG file and EDIT-----
+......dir = /home/iacsd/ca
+
+openssl genrsa -aes256 -out private/ca.key.pem 4096
+chmod 400 private/ca.key.pem
+
+openssl req -config rootca.cnf -key private/ca.key.pem -new -x509 -days 7300 -sha256 --extension v3_ca -out certs/ca.cert.pem
+chmod 444 certs/ca.cert.pem
+##########################################
+deb2 
+mkdir subca && cd subca
+mkdir certs crl csr newcerts private
+touch index.txt && touch index.txt.attr\
+echo 1000 > serial
+echo 1000 > crlnumber
+DOWNLOAD SUBCA CONFIG FILE & EDIT CORRECT PATH
+openssl genrsa -aes256 -out private/subca.key.pen 4096
+chmod 400 private/subca.key.pem
+
+openssl req -config subca.cnf -new -sha256 -key private/subca.key.pem -out csr/subca.csr.pem
+COPY THE CSR IN ROOTCA---> subca/csr
+########################################
+Deb1:
+openssl ca -config rootca.cnf -extensions v3_intermediate_ca -days 3650 -notext -md sha256 -in subca/csr/subca.csr.pem -out subca/certs/subca.cert.pem
+COPY CERTIFICATE TO SUBCA 
+#######################################
+deb3 :
+mkdir certs && cd certs
+DOWNLOAD SUBCA.CONF
+openssl genrsa -aes256 -out certs/www.iacsd.local.key.pem 2048
+chmod 400 certs/www.iacsd.local.key.pem
+openssl req --config subca.cnf -key www.iacsd.local.key.pem -new sha256 -out www.iacsd.local.csr.pem
+COPY THE CERT TO THE SUBCA --> CSR
+######################################
+deb2:
+openssl ca -config subca.conf -extensions server_cert -days 375 -notext -md sha256 -in csr/www.iacsd.local.csr.pem -out certs/www/iacsd.local.crt.pem
+COPY THE ALL CERT TO DEB3
+######################################
+DEB3:
+cat www.iacsd.local.cert.pem subca.cert.pem ca.cert.pem > www-subca-ca-cert-bundel.pem
